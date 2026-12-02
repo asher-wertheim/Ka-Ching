@@ -6,7 +6,7 @@ A Hebrew household-expense app for two people. Log an expense in seconds, see ho
 
 **[Try the live demo](https://ka-ching-demo.vercel.app/)** · made-up data, nothing is sent anywhere, and it installs on a phone like a real app.
 
-> This repository is a showcase. Ka-Ching! runs my own household, so its source code and data stay private. Everything below comes from the demo build, with made-up names and numbers.
+> This repository is a showcase. The source code is private. Everything below comes from the demo build, with made-up names and numbers.
 
 <table>
   <tr>
@@ -28,7 +28,7 @@ A Hebrew household-expense app for two people. Log an expense in seconds, see ho
 
 ## The problem
 
-My partner and I tracked our shared expenses in a Google Sheet. It worked, but logging from a phone was slow, and "how much is left this month" took a look at the spreadsheet.
+Many couples track shared expenses in a Google Sheet. It works, but logging from a phone is slow, and "how much is left this month" means opening the spreadsheet.
 
 Ka-Ching! keeps the Sheet (it is the history, the backup and the place for deep dives) and puts a fast, friendly app in front of it.
 
@@ -66,7 +66,7 @@ Ka-Ching! keeps the Sheet (it is the history, the backup and the place for deep 
 ```
 
 - **Offline-first:** every change gets an id and goes into a queue on the phone. The server replays the queue in order under a lock and answers with a fresh snapshot, or "unchanged". Nothing is lost if the phone is offline or the app is closed.
-- **No server to run:** the backend is a Google Apps Script web app over the family's own Google Sheet. A nightly job adds the cycle's fixed rows and reveals surprises that are due.
+- **No server to run:** the backend is a Google Apps Script web app over the household's own Google Sheet. A nightly job adds the cycle's fixed rows and reveals surprises that are due.
 - **Security:** each phone pairs once with a household passphrase. The script stores only a hash of it and gives each phone its own token. Repeated wrong guesses lock pairing for a while.
 - **Receipts:** a Claude model reads the photo, with a daily cap. The API key lives only in the script's settings.
 - **Demo mode:** a separate build with its own storage and a stand-in for the server, so nothing real can appear in it.
@@ -85,9 +85,7 @@ Ka-Ching! keeps the Sheet (it is the history, the backup and the place for deep 
 
 ## How it was built
 
-I planned Ka-Ching! like a product manager: a brief, a PRD, a clear v1 scope, then v2 with budgets, approvals and trends. I made the product and design calls and tested every release on our phones. The code was written with [Claude Code](https://claude.com/claude-code), an AI coding assistant, working from the spec.
-
-It went live for our household in July 2026 (v1) and November 2026 (v2), and replaced the spreadsheet as our daily tool.
+I planned Ka-Ching! like a product manager: a brief, a PRD, a clear v1 scope, then v2 with budgets, approvals and trends. I made the product and design calls and tested every release on real phones. The code was written with [Claude Code](https://claude.com/claude-code), an AI coding assistant, working from the spec.
 
 ---
 
